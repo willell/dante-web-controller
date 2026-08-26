@@ -128,8 +128,11 @@ EOF
 
     sudo systemctl daemon-reload
     sudo systemctl enable dante-controller
-    sudo systemctl restart dante-controller
-    success "Service installed and started"
+    if sudo systemctl restart dante-controller; then
+        success "Service installed and started"
+    else
+        warn "Service installed but failed to start. Check logs with: journalctl -u dante-controller -n 50"
+    fi
 fi
 
 # ── Done ──────────────────────────────────────────────────────────────────────
@@ -137,11 +140,7 @@ echo
 echo -e "${GREEN}${BOLD}All done!${RESET}"
 echo
 
-# Try to find the machine's IP for a helpful URL
 IP=$(hostname -I 2>/dev/null | awk '{print $1}')
-if [[ -n "$IP" ]]; then
-    echo -e "  Open ${CYAN}http://${IP}:3000${RESET} in your browser."
-else
-    echo -e "  Open ${CYAN}http://$(hostname).local:3000${RESET} in your browser."
-fi
+HOST="${IP:-$(hostname).local}"
+echo -e "  Open ${CYAN}http://${HOST}:3000${RESET} in your browser."
 echo
