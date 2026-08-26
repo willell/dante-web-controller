@@ -47,6 +47,15 @@ if ! command -v python3 &>/dev/null; then
     error "Python 3 is required but not found. Install it and re-run."
 fi
 
+if ! python3 -m pip --version &>/dev/null; then
+    if command -v apt-get &>/dev/null; then
+        info "pip not found — installing python3-pip..."
+        sudo apt-get install -y python3-pip
+    else
+        error "pip is required but not installed. Run: sudo apt-get install python3-pip"
+    fi
+fi
+
 PY_VERSION=$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')
 PY_MAJOR=$(echo "$PY_VERSION" | cut -d. -f1)
 PY_MINOR=$(echo "$PY_VERSION" | cut -d. -f2)
