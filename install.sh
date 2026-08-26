@@ -82,19 +82,12 @@ success "Node $NODE_VERSION"
 # ── Python deps ───────────────────────────────────────────────────────────────
 header "Installing Python dependencies"
 
-# Detect if we're in a venv or on a system Python that needs --break-system-packages
 if python3 -c "import sys; sys.exit(0 if sys.prefix != sys.base_prefix else 1)" 2>/dev/null; then
     info "Virtual environment detected"
     pip install -q -r backend/requirements.txt
 else
-    # Check if --break-system-packages is needed (Pi OS / Debian externally-managed)
-    if python3 -m pip install --dry-run -q -r backend/requirements.txt 2>&1 \
-        | grep -q "externally-managed"; then
-        info "System Python detected — using --break-system-packages"
-        python3 -m pip install -q -r backend/requirements.txt --break-system-packages
-    else
-        python3 -m pip install -q -r backend/requirements.txt
-    fi
+    info "System Python detected — using --break-system-packages"
+    python3 -m pip install -q -r backend/requirements.txt --break-system-packages
 fi
 success "Python dependencies installed"
 
