@@ -37,6 +37,20 @@ The backend serves the built React client as static files, so a single process o
 
 ## Installation
 
+**Quick install (Raspberry Pi / Linux)**
+
+```bash
+git clone https://github.com/willell/dante-controller
+cd dante-controller
+./install.sh
+```
+
+The script installs Python and Node dependencies, builds the frontend, creates a systemd service, and prints the URL when done.
+
+---
+
+**Manual installation**
+
 **1. Clone the repository**
 
 ```bash
