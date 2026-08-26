@@ -30,8 +30,18 @@ echo
 read -rp "  Continue? [Y/n] " confirm
 [[ "${confirm:-Y}" =~ ^[Yy]$ ]] || { echo "Aborted."; exit 0; }
 
-# ── Check Python ──────────────────────────────────────────────────────────────
+# ── Check dependencies ────────────────────────────────────────────────────────
 header "Checking dependencies"
+
+if ! command -v git &>/dev/null; then
+    if command -v apt-get &>/dev/null; then
+        info "git not found — installing..."
+        sudo apt-get install -y git
+    else
+        error "git is required. Install it and re-run."
+    fi
+fi
+success "git $(git --version | awk '{print $3}')"
 
 if ! command -v python3 &>/dev/null; then
     error "Python 3 is required but not found. Install it and re-run."

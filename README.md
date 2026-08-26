@@ -40,6 +40,7 @@ The backend serves the built React client as static files, so a single process o
 **Quick install (Raspberry Pi / Linux)**
 
 ```bash
+sudo apt-get install -y git
 git clone https://github.com/willell/dante-controller
 cd dante-controller
 ./install.sh
