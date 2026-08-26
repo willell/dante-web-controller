@@ -1,0 +1,14 @@
+{
+  "name": "dante-controller",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:client": "npm install --prefix client",
+    "dev": "concurrently \"python3 -m uvicorn backend.main:app --reload --port 3000\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "python3 -m uvicorn backend.main:app --port 3000"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

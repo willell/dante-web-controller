@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Node
+node_modules/
+client/dist/
+
+# Build artifacts
+*.log
+
+# Claude Code local settings (contains machine-specific paths)
+.claude/settings.local.json
+.claude/launch.json
