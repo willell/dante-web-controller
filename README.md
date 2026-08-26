@@ -139,4 +139,4 @@ Replace `YOUR_USER` with your Pi username (e.g. `jrpadmin`).
 
 ## License
 
-MIT. Built with [netaudio](https://github.com/chris-mcdo/netaudio) for Dante device discovery and ARC protocol communication.
+MIT. Built with [netaudio](https://pypi.org/project/netaudio/) for Dante device discovery and ARC protocol communication.
