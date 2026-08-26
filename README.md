@@ -41,7 +41,7 @@ The backend serves the built React client as static files, so a single process o
 
 ```bash
 sudo apt-get install -y git
-git clone https://github.com/willell/dante-controller.git
+git clone https://github.com/willell/dante-web-controller.git
 cd dante-controller
 ./install.sh
 ```
@@ -55,7 +55,7 @@ The script installs Python and Node dependencies, builds the frontend, creates a
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/willell/dante-controller.git
+git clone https://github.com/willell/dante-web-controller.git
 cd dante-controller
 ```
 
