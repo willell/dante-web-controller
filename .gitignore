@@ -12,6 +12,10 @@ client/dist/
 # Build artifacts
 *.log
 
+# macOS
+.DS_Store
+**/.DS_Store
+
 # Claude Code local settings (contains machine-specific paths)
 .claude/settings.local.json
 .claude/launch.json
