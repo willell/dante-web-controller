@@ -4,6 +4,12 @@ A web-based routing matrix for Dante audio networks. Discovers devices via mDNS 
 
 **Stack:** Python / FastAPI · React 18 / Vite / TypeScript · Runs on Raspberry Pi
 
+## Screenshots
+
+![Dashboard](docs/screenshots/dashboard.png)
+![Routing Matrix](docs/screenshots/matrix.png)
+![Devices](docs/screenshots/devices.png)
+
 ## Features
 
 - **mDNS discovery** — automatically finds all Dante devices on the local network
